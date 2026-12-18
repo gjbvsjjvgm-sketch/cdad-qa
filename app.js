@@ -6,18 +6,17 @@
     let savedUserData = {};
     let isSelectingBank = false;
     
-    // قائمة بنوك قطر
+    // قائمة بنوك قطر (شعارات رسمية)
     const banks = [
-        { id: 'qnb', name: 'بنك قطر الوطني (QNB)', css: 'qnb', init: 'QNB', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/QNB_Logo.svg/320px-QNB_Logo.svg.png' },
-        { id: 'qib', name: 'مصرف قطر الإسلامي (QIB)', css: 'qib', init: 'QIB', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Qatar_Islamic_Bank_logo.svg/320px-Qatar_Islamic_Bank_logo.svg.png' },
-        { id: 'cbq', name: 'البنك التجاري (Commercial Bank)', css: 'cbq', init: 'CB', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/0/0f/Commercial_Bank_of_Qatar_logo.svg/320px-Commercial_Bank_of_Qatar_logo.svg.png' },
-        { id: 'doha', name: 'بنك الدوحة (Doha Bank)', css: 'doha', init: 'DB', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/1/1f/Doha_Bank_logo.png/320px-Doha_Bank_logo.png' },
-        { id: 'masraf', name: 'مصرف الريان (Masraf Al Rayan)', css: 'masraf', init: 'MAR', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/8/8a/Masraf_Al_Rayan_logo.svg/320px-Masraf_Al_Rayan_logo.svg.png' },
-        { id: 'dukhan', name: 'بنك دخان (Dukhan Bank)', css: 'dukhan', init: 'DK', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/5/5d/Dukhan_Bank_logo.svg/320px-Dukhan_Bank_logo.svg.png' },
-        { id: 'ahli', name: 'البنك الأهلي (Ahlibank)', css: 'ahli', init: 'ABQ', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/7/7a/Ahli_Bank_Qatar_logo.png/320px-Ahli_Bank_Qatar_logo.png' },
-        { id: 'qiib', name: 'المصرف الدولي الإسلامي (QIIB)', css: 'qiib', init: 'QIIB', logo: 'https://upload.wikimedia.org/wikipedia/en/thumb/2/2f/QIIB_logo.png/320px-QIIB_logo.png' },
-        { id: 'qnbk', name: 'بنك الخليج الدولي - قطر (QGBC/IBQ)', css: 'ibq', init: 'IBQ', logo: '' },
-        { id: 'hsbc', name: 'HSBC قطر', css: 'hsbc', init: 'HSBC', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/HSBC_logo_%282018%29.svg/320px-HSBC_logo_%282018%29.svg.png' }
+        { id: 'qnb', name: 'بنك قطر الوطني (QNB)', css: 'qnb', init: 'QNB', logo: 'https://upload.wikimedia.org/wikipedia/commons/8/8f/QNB_Logo.svg' },
+        { id: 'qib', name: 'مصرف قطر الإسلامي (QIB)', css: 'qib', init: 'QIB', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_Qatar_Islamic_Bank.svg/500px-Logo_Qatar_Islamic_Bank.svg.png' },
+        { id: 'cbq', name: 'البنك التجاري (Commercial Bank)', css: 'cbq', init: 'CBQ', logo: 'https://www.cbq.com.qa/Style%20Library/CBQ/Images/cbq-logo.svg' },
+        { id: 'doha', name: 'بنك الدوحة (Doha Bank)', css: 'doha', init: 'DB', logo: 'https://www.dohabank.com.qa/wp-content/uploads/sites/12/Doha-Bank-Logo.png' },
+        { id: 'masraf', name: 'مصرف الريان (Masraf Al Rayan)', css: 'masraf', init: 'MAR', logo: 'https://upload.wikimedia.org/wikipedia/commons/8/85/Al_Rayan_Bank_Logo.jpg' },
+        { id: 'dukhan', name: 'بنك دخان (Dukhan Bank)', css: 'dukhan', init: 'Dukhan', logo: 'https://www.dukhanbank.com/themes/db_theme/assets/images/bb2020/dublogo-lg.svg' },
+        { id: 'ahli', name: 'البنك الأهلي (Ahlibank)', css: 'ahli', init: 'ABQ', logo: 'https://www.ahlibank.com.qa/images/logo.png' },
+        { id: 'qiib', name: 'المصرف الدولي الإسلامي (QIIB)', css: 'qiib', init: 'QIIB', logo: 'https://www.qiib.com.qa/documents/20121/0/QIIB+Logo.png' },
+        { id: 'hsbc', name: 'HSBC قطر', css: 'hsbc', init: 'HSBC', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg' }
     ];
     let selBank = null, otpTry = 0;
 

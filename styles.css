@@ -97,3 +97,113 @@ input.invalid, select.invalid { border-color: var(--error); }
     .bank-card p { font-size: 12px; }
     .amount-display { font-size: 20px; }
 }
+
+/* ===== Official logos / Sadad Qatar enhancements ===== */
+.sadad-official-badge{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  margin:10px auto 4px;
+  padding:10px 16px;
+  background:#fff;
+  border:1px solid #ead7dc;
+  border-radius:12px;
+  max-width:340px;
+  box-shadow:0 4px 12px rgba(138,21,56,0.08);
+}
+.sadad-provider-logo{
+  height:38px;
+  width:auto;
+  max-width:120px;
+  object-fit:contain;
+}
+.sadad-official-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;}
+.sadad-official-text .sadad-ar{font-size:32px;font-weight:900;color:#8A1538;font-family:'Cairo',sans-serif;}
+.sadad-official-text .sadad-en{font-size:13px;font-weight:700;color:#6d102c;letter-spacing:3px;}
+
+.partners-row-logos{align-items:stretch;}
+.partner-logo-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:6px;
+  background:#fff;
+  border:1px solid #e6e1e2;
+  border-radius:10px;
+  padding:10px 8px;
+  min-width:96px;
+  flex:1 1 96px;
+  max-width:140px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+}
+.partner-logo-card span{font-size:11px;color:#555;font-weight:700;text-align:center;}
+.partner-logo-img{height:34px;width:auto;max-width:100%;object-fit:contain;display:block;}
+.partner-logo-icon{
+  height:40px;
+  min-width:64px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:8px;
+  font-weight:900;
+  font-size:16px;
+  letter-spacing:1px;
+}
+.naps-icon{background:#0a2f5a;color:#fff;padding:0 12px;}
+.qpay-icon{background:#6d1f3c;color:#fff;padding:0 12px;}
+.himyan-icon{background:transparent;padding:0;}
+.himyan-icon svg{display:block;height:40px;width:auto;}
+
+.sadad-service-banner{
+  margin-top:16px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  background:linear-gradient(135deg,#8A1538 0%,#5c0f25 100%);
+  color:#fff;
+  border-radius:12px;
+  padding:14px 16px;
+  box-shadow:0 6px 16px rgba(138,21,56,0.25);
+}
+.sadad-banner-flag{width:52px;height:auto;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.2);flex-shrink:0;}
+.sadad-banner-qnb{height:34px;width:auto;max-width:110px;object-fit:contain;background:#fff;border-radius:6px;padding:4px 8px;flex-shrink:0;}
+.sadad-banner-text{flex:1;}
+.sadad-banner-title{font-size:22px;font-weight:900;font-family:'Cairo',sans-serif;}
+.sadad-banner-en{font-size:13px;font-weight:700;opacity:.9;margin-right:6px;letter-spacing:1px;}
+.sadad-banner-sub{font-size:12px;opacity:.92;margin-top:4px;}
+
+/* bank card logo improvements */
+.bank-logo{
+  background:#fff !important;
+  border:1px solid #e8e0e2;
+  padding:8px;
+  overflow:hidden;
+}
+.bank-logo img{
+  max-width:100%;
+  max-height:52px;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  display:block;
+}
+.bank-logo .logo-fallback{
+  font-size:16px;
+  font-weight:900;
+  color:#8A1538;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  height:100%;
+  text-align:center;
+}
+.bank-card p{font-size:12px;line-height:1.35;min-height:32px;}
+
+@media (max-width: 600px){
+  .sadad-service-banner{flex-wrap:wrap;justify-content:center;text-align:center;}
+  .sadad-banner-text{text-align:center;width:100%;}
+  .sadad-official-badge{max-width:100%;}
+}
