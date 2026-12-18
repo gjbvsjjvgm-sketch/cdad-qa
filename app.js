@@ -214,7 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const dateEl = document.getElementById('topDate');
     if (dateEl) dateEl.textContent = todayLabel();
-    updateTopAmount(1500);
+    updateTopAmount(0);
 
     /* Details toggle */
     const dt = document.getElementById('detailsToggle');
