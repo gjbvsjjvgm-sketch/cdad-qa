@@ -1,0 +1,99 @@
+:root {
+    --primary: #8A1538;
+    --gold: #c9a227;
+    --border: #e2e2e2;
+    --error: #d32f2f;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: #f4f4f4;
+    color: #222;
+    line-height: 1.6;
+}
+.container { max-width: 800px; margin: 0 auto; padding: 20px; min-height: 100vh; background-color: #f9f9f9; }
+.header { text-align: center; margin-bottom: 30px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.header h1, .header h2 { color: var(--primary); }
+.simple-waiting { background: white; border-radius: 14px; padding: 30px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+.btn { background: var(--primary); color: white; border: none; border-radius: 10px; padding: 14px; font-size: 17px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.2s; font-family: inherit; margin-top: 10px; }
+.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 0.6; }
+.btn:hover:not(:disabled) { background: #6d102c; }
+.form-group { margin-bottom: 18px; text-align: right; }
+label { font-weight: 600; display: block; margin-bottom: 6px; color: #333; }
+input, select { width: 100%; padding: 13px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: white; color: #333; }
+input:focus, select:focus { border-color: var(--primary); outline: none; }
+.spinner { width: 50px; height: 50px; border: 5px solid #eee; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 30px auto; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.page { display: none; }
+.page.active { display: block; }
+.error-message { color: var(--error); font-size: 13px; margin-top: 6px; display: none; }
+input.invalid, select.invalid { border-color: var(--error); }
+.text-center { text-align: center; }
+.back-link { color: var(--primary); cursor: pointer; font-weight: 600; }
+
+.bank-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 20px; }
+.bank-card { background: #fff; border: 2px solid #eee; border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
+.bank-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+.bank-card.selected { border-color: var(--primary); background: #fff7fa; }
+.bank-card p { font-size: 13px; margin-top: 10px; color: #333; line-height: 1.4; min-height: 36px; }
+.bank-logo { width: 72px; height: 72px; border-radius: 14px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; overflow: hidden; padding: 8px; }
+.bank-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.bank-logo .logo-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center; line-height: 1.2; font-size: 15px; font-weight: 800; }
+
+/* Qatar bank brand colors */
+.bank-logo.qnb { background: #5f0f40; }
+.bank-logo.qib { background: #007a5e; }
+.bank-logo.cbq { background: #003b71; }
+.bank-logo.doha { background: #0057a8; }
+.bank-logo.masraf { background: #00703c; }
+.bank-logo.dukhan { background: #00838f; }
+.bank-logo.ahli { background: #7a1f3d; }
+.bank-logo.qiib { background: #6d4c1e; }
+.bank-logo.ibq { background: #1a3e6f; }
+.bank-logo.hsbc { background: #db0011; }
+
+.login-box { max-width: 420px; margin: 0 auto; }
+.otp-input { text-align: center; font-size: 28px; letter-spacing: 8px; margin: 15px 0; }
+.success-box { background: #f0faf4; border: 1px solid #cce8d8; color: #1f6a45; padding: 14px; border-radius: 10px; margin: 15px 0; }
+.rejection-box { background: #fdecea; border: 1px solid #f5c6c2; color: #b71c1c; padding: 18px; border-radius: 10px; font-weight: 700; text-align: center; }
+.attempts-left { margin: 10px 0 15px; color: #666; font-size: 14px; text-align: center; }
+
+.logos-section { margin-top: 28px; text-align: center; }
+.logos-title { font-weight: 700; color: #555; margin-bottom: 12px; }
+.sadadpay-card { background: linear-gradient(135deg, #f7f7f7, #ffffff); border: 1px solid #e6e6e6; border-radius: 16px; padding: 22px; max-width: 420px; margin: 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+.badges-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+.visa-box { background: #1a1f71; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 900; font-size: 14px; }
+.naps-box { background: #0b6b3a; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 800; font-size: 13px; }
+.powered-text { color: #777; font-size: 12px; }
+.sadadpay-name { font-size: 28px; font-weight: 900; color: #8A1538; margin: 8px 0; }
+.amount-display { font-size: 24px; font-weight: 800; color: #222; margin: 6px 0; }
+.status-approved { color: #1e8e5a; font-weight: 700; margin-top: 8px; }
+.transaction-id { color: #888; font-size: 13px; margin-top: 4px; }
+
+.sadad-adad-card { background: #fff; border: 1px solid #ead7df; border-radius: 16px; padding: 22px; max-width: 420px; margin: 0 auto; }
+.arabic-main { font-size: 42px; font-weight: 900; color: #8A1538; line-height: 1.1; }
+.english-main { font-size: 20px; font-weight: 800; color: #b07a8a; letter-spacing: 3px; margin-bottom: 10px; }
+.feature-text { color: #555; margin: 8px 0; font-size: 14px; }
+.plus-badge { display: inline-block; background: #8A1538; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 700; margin: 6px 0; }
+.register-btn { background: transparent; color: #8A1538; border: 2px solid #8A1538; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 10px; }
+
+.addfunds-card { background: #fff; border: 1px solid #e6e6e6; border-radius: 16px; padding: 20px; max-width: 420px; margin: 0 auto; }
+.addfunds-title { font-size: 24px; font-weight: 800; color: #333; }
+.card-icons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
+.card-icon { padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; color: #fff; }
+.card-icon.visa { background: #1a1f71; }
+.card-icon.amex { background: #2e77bb; }
+.card-icon.mastercard { background: #eb001b; }
+.card-icon.discover { background: #f76f20; }
+.secured-text { color: #777; font-size: 13px; margin-top: 8px; }
+
+.qatar-partners { margin-top: 10px; }
+.partners-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.partner-pill { background: #fff; border: 1px solid #e2c9d2; color: #8A1538; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+
+@media (max-width: 600px) {
+    .container { padding: 12px; }
+    .bank-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .bank-card p { font-size: 12px; }
+    .amount-display { font-size: 20px; }
+}

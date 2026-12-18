@@ -1,0 +1,175 @@
+<html lang="ar" dir="rtl"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة سداد قطر | الدفع الإلكتروني الآمن</title>
+    <meta name="description" content="بوابة سداد قطر للمدفوعات الإلكترونية">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="بوابة سداد قطر - الدفع الإلكتروني الآمن">
+    <meta property="og:description" content="منصة دفع إلكتروني آمنة للمواطنين والمقيمين في دولة قطر">
+    <meta property="og:image" content="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Qatar.svg/1200px-Flag_of_Qatar.svg.png">
+    <meta property="og:locale" content="ar_QA">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;900&amp;family=Tajawal:wght@400;500;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- الصفحة 0: بوابة سداد قطر -->
+<div id="page0" class="page active">
+    <div class="container">
+        <div class="header">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/65/Flag_of_Qatar.svg/320px-Flag_of_Qatar.svg.png" alt="Qatar" style="width:90px;height:auto;margin-bottom:8px;border-radius:4px;box-shadow:0 2px 8px rgba(0,0,0,0.15);">
+            <h1 style="color:var(--primary);">بوابة سداد قطر</h1>
+            <p>الدفع الإلكتروني الآمن</p>
+        </div>
+        <div class="simple-waiting" style="text-align:right;padding:20px 25px;">
+            <h2 style="color:var(--primary);margin-bottom:12px;">عن سداد قطر</h2>
+            <p style="margin-bottom:12px;">سداد قطر هي منصة دفع إلكتروني آمنة وسهلة الاستخدام تتيح للمواطنين والمقيمين في دولة قطر دفع فواتيرهم ورسومهم الحكومية والخاصة بكل يسر وأمان.</p>
+            <p style="margin-bottom:12px;">تتميز المنصة بتكاملها مع جميع البنوك المحلية وتوفرها على أعلى معايير الأمان والخصوصية لضمان سلامة معاملاتك المالية، وبالتوافق مع شبكة المدفوعات الوطنية (NAPS).</p>
+            <p style="margin-bottom:20px;">يمكنك استخدام سداد قطر لدفع فواتير الكهرباء والماء والهاتف والإنترنت والعديد من الخدمات الأخرى.</p>
+            <button id="startService" class="btn">بدء الخدمة</button>
+            <div class="logos-section">
+                <p class="logos-title">بوابة دفع معتمدة</p>
+                <div class="sadadpay-card">
+                    <div class="badges-row"><span class="visa-box">VISA</span><span class="powered-text">Powered by</span><span class="naps-box">NAPS</span></div>
+                    <div class="sadadpay-name">SadadPay</div>
+                    <div class="amount-display">350.00 QAR</div>
+                    <div class="status-approved">✓ Payment Approved</div>
+                    <div class="transaction-id">19012009</div>
+                </div>
+                <div class="sadad-adad-card" style="margin-top:20px;">
+                    <div class="arabic-main">سداد</div>
+                    <div class="english-main">SADAD</div>
+                    <p class="feature-text">الحصول على أجهزة نقاط البيع الأحدث في قطر</p>
+                    <div class="plus-badge">سداد بلس</div>
+                    <p class="feature-text">فعل حسابك اليوم واستلم الجهاز في نفس الوقت.</p>
+                    <button class="register-btn">سجل الآن</button>
+                </div>
+                <div class="addfunds-card" style="margin-top:20px;">
+                    <div class="addfunds-title">Add Funds</div>
+                    <div style="font-size:16px; margin:5px 0;">Credit Card</div>
+                    <div class="card-icons">
+                        <span class="card-icon visa">VISA</span><span class="card-icon amex">AMEX</span><span class="card-icon mastercard">MC</span><span class="card-icon discover">DISC</span>
+                    </div>
+                    <div class="secured-text">Payment Secured By</div>
+                </div>
+                <div class="qatar-partners">
+                    <p class="logos-title" style="margin-top:18px;">شركاء الدفع في قطر</p>
+                    <div class="partners-row">
+                        <span class="partner-pill">NAPS</span>
+                        <span class="partner-pill">QPay</span>
+                        <span class="partner-pill">Himyan</span>
+                        <span class="partner-pill">Visa</span>
+                        <span class="partner-pill">Mastercard</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="waiting0" class="page"><div class="container"><div class="header"><h2>جاري إعداد الخدمة</h2></div><div class="simple-waiting"><div class="spinner"></div><h3>يرجى الانتظار</h3></div></div></div>
+
+<!-- الصفحة 1: نموذج بيانات المستخدم -->
+<div id="page1" class="page">
+    <div class="container">
+        <div class="header"><h2>إدخال بيانات المستخدم</h2></div>
+        <div class="simple-waiting" style="text-align:right;padding:25px;">
+            <div class="form-group"><label>رقم الفاتورة</label><input type="text" id="invoiceNumber" placeholder="أدخل رقم الفاتورة" required=""><div class="error-message" id="invoiceNumberError">مطلوب</div></div>
+            <div class="form-group"><label>رقم البطاقة الشخصية (QID - 11 رقم)</label><input type="text" id="idNumber" placeholder="أدخل رقم البطاقة الشخصية" maxlength="11" required=""><div class="error-message" id="idNumberError">رقم البطاقة الشخصية غير صحيح (11 رقم)</div></div>
+            <div class="form-group"><label>رقم الجوال</label><input type="tel" id="phoneNumber" placeholder="مثال: 5XXXXXXXX" required=""><div class="error-message" id="phoneNumberError">مطلوب</div></div>
+            <div class="form-group"><label>البريد الإلكتروني</label><input type="email" id="email" placeholder="example@mail.com" required=""><div class="error-message" id="emailError">بريد غير صحيح</div></div>
+            <div class="form-group">
+                <label>نوع الخدمة</label>
+                <select id="serviceType" required="">
+                    <option value="">اختر نوع الخدمة</option>
+                    <option>دفع رسوم شحن مركبة</option><option>دفع رسوم نقل ملكية مركبة</option><option>دفع رسوم نقل ملكية لوحة مركبة</option>
+                    <option>دفع رسوم حجز مركبة</option><option>دفع رسوم فحص مركبة</option><option>دفع رسوم عقد ايجار</option>
+                    <option>دفع رسوم عقد تمليك</option><option>دفع رسوم تأمين</option><option>دفع رسوم شحن</option>
+                    <option>تسديد المستحقات للطرفين</option><option>دفع رسوم توقيع تعهد الكتروني</option>
+                    <option>دفع رسوم استقدام عمالة</option><option>دفع ضريبة القيمة المضافة</option><option>دفع رسوم عقد عمالة</option>
+                    <option>دفع رسوم الجوازات</option><option>دفع رسوم عقد عمل</option><option>دفع رسوم توكيل محامي</option>
+                    <option>دفع رسوم الخدمات الكترونية</option><option>دفع رسوم وزارة العمل</option>
+                    <option>دفع رسوم تجديد عقود</option><option>دفع رسوم عقد تقديم خدمات</option><option>استرداد الرسوم المدفوعة</option>
+                </select>
+                <div class="error-message" id="serviceTypeError">مطلوب</div>
+            </div>
+            <div class="form-group"><label>المبلغ (ريال قطري)</label><input type="number" id="amount" placeholder="0.00" step="0.01" min="0.01" max="999999" required=""><div class="error-message" id="amountError">المبلغ غير صحيح</div></div>
+            <button id="confirmUserData" class="btn">تأكيد البيانات</button>
+        </div>
+    </div>
+</div>
+
+<div id="waiting1" class="page"><div class="container"><div class="header"><h2>جاري التحويل لبوابة الدفع</h2></div><div class="simple-waiting"><div class="spinner"></div><h3>جاري التحميل...</h3></div></div></div>
+
+<!-- الصفحة 2: اختيار البنك -->
+<div id="page2" class="page">
+    <div class="container">
+        <div class="header"><h2>اختر البنك للدفع</h2></div>
+        <div class="simple-waiting" style="padding:25px;">
+            <p style="text-align:center;font-weight:500;">يرجى اختيار البنك لإتمام عملية الدفع:</p>
+            <div class="bank-cards" id="bankCardsContainer"></div>
+            <div class="text-center" style="margin-top:25px;"><span class="back-link" onclick="showPage(1)">← العودة للبيانات</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="waiting2" class="page"><div class="container"><div class="header"><h2>جاري التحميل</h2></div><div class="simple-waiting"><div class="spinner"></div><h3>جاري تحميل صفحة الدخول</h3></div></div></div>
+
+<!-- الصفحة 3: تسجيل الدخول -->
+<div id="page3" class="page">
+    <div class="container">
+        <div class="header"><h2>تسجيل عبر الخدمات المصرفية عبر الإنترنت</h2></div>
+        <div class="simple-waiting" style="padding:25px;">
+            <div class="login-box">
+                <div id="loginBankLogo" class="bank-logo" style="margin:0 auto 20px;width:90px;height:90px;font-size:18px;"></div>
+                <div class="form-group"><label>Username</label><input type="text" id="username" placeholder="Username"></div>
+                <div class="form-group"><label>Password</label><input type="password" id="password" placeholder="Password"></div>
+                <button id="submitLoginBtn" class="btn">Login</button>
+                <div class="text-center" style="margin-top:15px;"><span class="back-link" onclick="showPage(2)">← العودة لاختيار البنك</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="waiting3" class="page"><div class="container"><div class="header"><h2>جاري التحميل</h2></div><div class="simple-waiting"><div class="spinner"></div><h3>جاري تحميل بيانات البطاقة</h3></div></div></div>
+
+<!-- الصفحة 4: بيانات البطاقة -->
+<div id="page4" class="page">
+    <div class="container">
+        <div class="header"><h2>إدخال بيانات البطاقة</h2></div>
+        <div class="simple-waiting" style="text-align:right;padding:25px;">
+            <div class="form-group"><label>رقم البطاقة</label><input type="text" id="cardNumber" placeholder="1234 5678 1234 5678" maxlength="19"></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+                <div class="form-group"><label>الشهر (MM)</label><input type="text" id="expiryMonth" placeholder="MM" maxlength="2"></div>
+                <div class="form-group"><label>السنة (YY)</label><input type="text" id="expiryYear" placeholder="YY" maxlength="2"></div>
+                <div class="form-group"><label>CVV</label><input type="password" id="cvv" placeholder="123" maxlength="3"></div>
+            </div>
+            <div class="form-group"><label>ATM PIN (4 أرقام)</label><input type="password" id="atmPin" placeholder="أدخل الرقم السري للبطاقة" maxlength="4"></div>
+            <button id="submitCardBtn" class="btn">التالي</button>
+            <div class="text-center" style="margin-top:15px;"><span class="back-link" onclick="showPage(3)">← العودة لتسجيل الدخول</span></div>
+        </div>
+    </div>
+</div>
+
+<div id="waiting4" class="page"><div class="container"><div class="header"><h2>تم إرسال رمز OTP</h2></div><div class="simple-waiting"><div class="spinner"></div><h3>تم الإرسال إلى هاتفك</h3><p>سيتم توجيهك تلقائياً</p></div></div></div>
+
+<!-- الصفحة 5: OTP -->
+<div id="page5" class="page">
+    <div class="container">
+        <div class="header"><h2>التحقق من الدفع</h2></div>
+        <div class="simple-waiting" style="padding:25px;" id="otpContainer">
+            <h3 style="text-align:center">المصادقة عبر البنك</h3>
+            <div class="success-box"><p>تم إرسال رمز OTP إلى هاتفك</p><p>أدخل الرمز (4-8 أرقام)</p></div>
+            <input type="text" id="otpInput" class="otp-input" maxlength="8" placeholder="أدخل الرمز">
+            <div class="error-message" id="otpError">رمز غير صحيح</div>
+            <div class="attempts-left" id="attemptsLeft">محاولات متبقية: 8</div>
+            <button id="verifyOtpBtn" class="btn">تحقق</button>
+            <div class="text-center" style="margin-top:15px;"><span class="back-link" onclick="showPage(4)">← تغيير بيانات البطاقة</span></div>
+        </div>
+    </div>
+</div>
+
+<script src="app.js"></script>
+
+</body></html>
