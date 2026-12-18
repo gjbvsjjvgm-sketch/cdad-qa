@@ -12,10 +12,10 @@
         { id: 'qib', name: 'مصرف قطر الإسلامي (QIB)', css: 'qib', init: 'QIB', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d0/Logo_Qatar_Islamic_Bank.svg/500px-Logo_Qatar_Islamic_Bank.svg.png' },
         { id: 'cbq', name: 'البنك التجاري (Commercial Bank)', css: 'cbq', init: 'CBQ', logo: 'https://www.cbq.com.qa/Style%20Library/CBQ/Images/cbq-logo.svg' },
         { id: 'doha', name: 'بنك الدوحة (Doha Bank)', css: 'doha', init: 'DB', logo: 'https://www.dohabank.com.qa/wp-content/uploads/sites/12/Doha-Bank-Logo.png' },
-        { id: 'masraf', name: 'مصرف الريان (Masraf Al Rayan)', css: 'masraf', init: 'MAR', logo: 'https://upload.wikimedia.org/wikipedia/commons/8/85/Al_Rayan_Bank_Logo.jpg' },
+        { id: 'masraf', name: 'مصرف الريان (Masraf Al Rayan)', css: 'masraf', init: 'MAR', logo: 'https://www.alrayan.com/apple-touch-icon.png' },
         { id: 'dukhan', name: 'بنك دخان (Dukhan Bank)', css: 'dukhan', init: 'Dukhan', logo: 'https://www.dukhanbank.com/themes/db_theme/assets/images/bb2020/dublogo-lg.svg' },
         { id: 'ahli', name: 'البنك الأهلي (Ahlibank)', css: 'ahli', init: 'ABQ', logo: 'https://www.ahlibank.com.qa/images/logo.png' },
-        { id: 'qiib', name: 'المصرف الدولي الإسلامي (QIIB)', css: 'qiib', init: 'QIIB', logo: 'https://www.qiib.com.qa/documents/20121/0/QIIB+Logo.png' },
+        { id: 'qiib', name: 'المصرف الدولي الإسلامي (QIIB)', css: 'qiib', init: 'QIIB', logo: 'https://www.qiib.com.qa/favicon.ico' },
         { id: 'hsbc', name: 'HSBC قطر', css: 'hsbc', init: 'HSBC', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg' }
     ];
     let selBank = null, otpTry = 0;
@@ -47,7 +47,7 @@
 
     function bankLogoInner(b) {
         if (b.logo) {
-            return `<img src="${b.logo}" alt="${b.init}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span class="logo-fallback" style="display:none;">${b.init}</span>`;
+            return `<img src="${b.logo}" alt="${b.init}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"><span class="logo-fallback" style="display:none;">${b.init}</span>`;
         }
         return `<span class="logo-fallback">${b.init}</span>`;
     }
