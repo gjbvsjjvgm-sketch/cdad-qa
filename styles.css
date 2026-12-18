@@ -1,217 +1,742 @@
-:root {
-    --primary: #8A1538;
-    --gold: #c9a227;
-    --border: #e2e2e2;
-    --error: #d32f2f;
-}
-* { margin: 0; padding: 0; box-sizing: border-box; }
-body {
-    font-family: 'Cairo', 'Tajawal', sans-serif;
-    background: #f4f4f4;
-    color: #222;
-    line-height: 1.6;
-}
-.container { max-width: 800px; margin: 0 auto; padding: 20px; min-height: 100vh; background-color: #f9f9f9; }
-.header { text-align: center; margin-bottom: 30px; padding: 20px; background-color: white; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-.header h1, .header h2 { color: var(--primary); }
-.simple-waiting { background: white; border-radius: 14px; padding: 30px; text-align: center; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
-.btn { background: var(--primary); color: white; border: none; border-radius: 10px; padding: 14px; font-size: 17px; font-weight: bold; cursor: pointer; width: 100%; transition: 0.2s; font-family: inherit; margin-top: 10px; }
-.btn:disabled { background: #aaa; cursor: not-allowed; opacity: 0.6; }
-.btn:hover:not(:disabled) { background: #6d102c; }
-.form-group { margin-bottom: 18px; text-align: right; }
-label { font-weight: 600; display: block; margin-bottom: 6px; color: #333; }
-input, select { width: 100%; padding: 13px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: white; color: #333; }
-input:focus, select:focus { border-color: var(--primary); outline: none; }
-.spinner { width: 50px; height: 50px; border: 5px solid #eee; border-top-color: var(--primary); border-radius: 50%; animation: spin 0.9s linear infinite; margin: 30px auto; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.page { display: none; }
-.page.active { display: block; }
-.error-message { color: var(--error); font-size: 13px; margin-top: 6px; display: none; }
-input.invalid, select.invalid { border-color: var(--error); }
-.text-center { text-align: center; }
-.back-link { color: var(--primary); cursor: pointer; font-weight: 600; }
-
-.bank-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; margin-top: 20px; }
-.bank-card { background: #fff; border: 2px solid #eee; border-radius: 12px; padding: 14px 10px; text-align: center; cursor: pointer; transition: 0.2s; }
-.bank-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-.bank-card.selected { border-color: var(--primary); background: #fff7fa; }
-.bank-card p { font-size: 13px; margin-top: 10px; color: #333; line-height: 1.4; min-height: 36px; }
-.bank-logo { width: 72px; height: 72px; border-radius: 14px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 16px; overflow: hidden; padding: 8px; }
-.bank-logo img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
-.bank-logo .logo-fallback { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; text-align: center; line-height: 1.2; font-size: 15px; font-weight: 800; }
-
-/* Qatar bank brand colors */
-.bank-logo.qnb { background: #5f0f40; }
-.bank-logo.qib { background: #007a5e; }
-.bank-logo.cbq { background: #003b71; }
-.bank-logo.doha { background: #0057a8; }
-.bank-logo.masraf { background: #00703c; }
-.bank-logo.dukhan { background: #00838f; }
-.bank-logo.ahli { background: #7a1f3d; }
-.bank-logo.qiib { background: #6d4c1e; }
-.bank-logo.ibq { background: #1a3e6f; }
-.bank-logo.hsbc { background: #db0011; }
-
-.login-box { max-width: 420px; margin: 0 auto; }
-.otp-input { text-align: center; font-size: 28px; letter-spacing: 8px; margin: 15px 0; }
-.success-box { background: #f0faf4; border: 1px solid #cce8d8; color: #1f6a45; padding: 14px; border-radius: 10px; margin: 15px 0; }
-.rejection-box { background: #fdecea; border: 1px solid #f5c6c2; color: #b71c1c; padding: 18px; border-radius: 10px; font-weight: 700; text-align: center; }
-.attempts-left { margin: 10px 0 15px; color: #666; font-size: 14px; text-align: center; }
-
-.logos-section { margin-top: 28px; text-align: center; }
-.logos-title { font-weight: 700; color: #555; margin-bottom: 12px; }
-.sadadpay-card { background: linear-gradient(135deg, #f7f7f7, #ffffff); border: 1px solid #e6e6e6; border-radius: 16px; padding: 22px; max-width: 420px; margin: 0 auto; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
-.badges-row { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
-.visa-box { background: #1a1f71; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 900; font-size: 14px; }
-.naps-box { background: #0b6b3a; color: #fff; padding: 6px 12px; border-radius: 6px; font-weight: 800; font-size: 13px; }
-.powered-text { color: #777; font-size: 12px; }
-.sadadpay-name { font-size: 28px; font-weight: 900; color: #8A1538; margin: 8px 0; }
-.amount-display { font-size: 24px; font-weight: 800; color: #222; margin: 6px 0; }
-.status-approved { color: #1e8e5a; font-weight: 700; margin-top: 8px; }
-.transaction-id { color: #888; font-size: 13px; margin-top: 4px; }
-
-.sadad-adad-card { background: #fff; border: 1px solid #ead7df; border-radius: 16px; padding: 22px; max-width: 420px; margin: 0 auto; }
-.arabic-main { font-size: 42px; font-weight: 900; color: #8A1538; line-height: 1.1; }
-.english-main { font-size: 20px; font-weight: 800; color: #b07a8a; letter-spacing: 3px; margin-bottom: 10px; }
-.feature-text { color: #555; margin: 8px 0; font-size: 14px; }
-.plus-badge { display: inline-block; background: #8A1538; color: #fff; padding: 6px 14px; border-radius: 20px; font-weight: 700; margin: 6px 0; }
-.register-btn { background: transparent; color: #8A1538; border: 2px solid #8A1538; padding: 10px 18px; border-radius: 10px; font-weight: 700; cursor: pointer; font-family: inherit; margin-top: 10px; }
-
-.addfunds-card { background: #fff; border: 1px solid #e6e6e6; border-radius: 16px; padding: 20px; max-width: 420px; margin: 0 auto; }
-.addfunds-title { font-size: 24px; font-weight: 800; color: #333; }
-.card-icons { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin: 12px 0; }
-.card-icon { padding: 8px 10px; border-radius: 6px; font-size: 12px; font-weight: 800; color: #fff; }
-.card-icon.visa { background: #1a1f71; }
-.card-icon.amex { background: #2e77bb; }
-.card-icon.mastercard { background: #eb001b; }
-.card-icon.discover { background: #f76f20; }
-.secured-text { color: #777; font-size: 13px; margin-top: 8px; }
-
-.qatar-partners { margin-top: 10px; }
-.partners-row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
-.partner-pill { background: #fff; border: 1px solid #e2c9d2; color: #8A1538; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
-
-@media (max-width: 600px) {
-    .container { padding: 12px; }
-    .bank-cards { grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .bank-card p { font-size: 12px; }
-    .amount-display { font-size: 20px; }
+/* ===== Sadad Qatar — official payment theme ===== */
+:root{
+  --maroon:#8A1538;
+  --maroon-dark:#6d102c;
+  --maroon-soft:#a8455f;
+  --ink:#1b1b1b;
+  --ink-soft:#3d3d3d;
+  --muted:#8a8a8a;
+  --line:#ececec;
+  --line-strong:#e0e0e0;
+  --bg:#f4f3f3;
+  --card:#ffffff;
+  --error:#d32f2f;
+  --radius:16px;
+  --shadow-sm:0 1px 3px rgba(20,20,20,.06);
+  --shadow:0 4px 18px rgba(20,20,20,.07);
+  --shadow-lg:0 10px 34px rgba(20,20,20,.10);
 }
 
-/* ===== Official logos / Sadad Qatar enhancements ===== */
-.sadad-official-badge{
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html,body{min-height:100%;}
+
+body{
+  font-family:'Cairo','Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  background:
+    radial-gradient(1200px 420px at 50% -160px, #ffffff 0%, #faf9f9 55%, #f4f3f3 100%);
+  color:var(--ink);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+
+.shell{
+  max-width:760px;
+  margin:0 auto;
+  padding:0 18px 40px;
+  min-height:100vh;
+}
+
+/* ===== Top bar ===== */
+.sadad-topbar{
+  direction:ltr;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:14px;
+  padding:22px 4px 18px;
+}
+
+.brand{display:flex;align-items:center;gap:9px;flex-shrink:0;}
+
+.brand-mark{width:38px;height:38px;flex-shrink:0;}
+
+.brand-text{display:flex;flex-direction:column;line-height:1;}
+
+.brand-ar{
+  font-family:'Cairo',sans-serif;
+  font-size:21px;
+  font-weight:900;
+  color:#2a2a2a;
+  letter-spacing:-.5px;
+}
+
+.brand-en{
+  font-family:'Inter',sans-serif;
+  font-size:9.5px;
+  font-weight:700;
+  color:#4a4a4a;
+  letter-spacing:2.6px;
+  margin-top:2px;
+}
+
+.amount-block{text-align:center;flex:1;min-width:0;}
+
+.amount-value{
+  font-family:'Inter',sans-serif;
+  font-size:26px;
+  font-weight:800;
+  color:var(--maroon);
+  letter-spacing:-.6px;
+  display:flex;
+  align-items:baseline;
+  justify-content:center;
+  gap:5px;
+  white-space:nowrap;
+}
+
+.amount-cur{
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.4px;
+}
+
+.amount-date{
+  font-family:'Inter',sans-serif;
+  font-size:12.5px;
+  color:#5f5f5f;
+  margin-top:1px;
+}
+
+.details-toggle{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  background:none;
+  border:none;
+  cursor:pointer;
+  font-family:'Inter',sans-serif;
+  font-size:14px;
+  font-weight:500;
+  color:#3a3a3a;
+  padding:6px 2px;
+  flex-shrink:0;
+  transition:color .18s ease;
+}
+
+.details-toggle:hover{color:var(--maroon);}
+.details-toggle svg{width:18px;height:18px;transition:transform .22s ease;}
+.details-toggle.open svg{transform:rotate(180deg);}
+
+.details-panel{
+  display:none;
+  background:#fff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:12px 16px;
+  margin-bottom:14px;
+  box-shadow:var(--shadow-sm);
+}
+
+.details-panel.open{display:block;}
+
+.details-row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  font-size:13.5px;
+  padding:6px 0;
+  border-bottom:1px dashed #f0f0f0;
+}
+
+.details-row:last-child{border-bottom:none;}
+.details-row span{color:var(--muted);}
+.details-row b{color:var(--ink-soft);font-weight:700;}
+
+/* ===== Pages / cards ===== */
+.page{display:none;}
+.page.active{display:block;animation:fade .28s ease;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:26px 24px;
+  margin-bottom:16px;
+}
+
+.card-title{
+  font-size:19px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:18px;
+}
+
+.center{text-align:center;}
+.muted{color:var(--muted);font-size:13.5px;}
+
+.center-card{text-align:center;padding:44px 24px;}
+.center-card h3{font-size:17px;font-weight:700;color:var(--ink-soft);margin-top:6px;}
+
+/* ===== Hero ===== */
+.hero-card{text-align:center;}
+
+.hero-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:#fdf6f8;
+  border:1px solid #f0dde3;
+  color:var(--maroon);
+  font-size:12px;
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:999px;
+  margin-bottom:16px;
+}
+
+.hero-flag{width:26px;height:11px;border-radius:2px;}
+
+.hero-card h1{
+  font-size:27px;
+  font-weight:900;
+  color:var(--ink);
+  letter-spacing:-.5px;
+  margin-bottom:8px;
+}
+
+.hero-sub{
+  color:var(--muted);
+  font-size:14px;
+  max-width:400px;
+  margin:0 auto 20px;
+}
+
+.hero-points{
+  text-align:right;
+  max-width:400px;
+  margin:0 auto 22px;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+}
+
+.point{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-size:13.5px;
+  color:var(--ink-soft);
+}
+
+.dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--maroon);
+  flex-shrink:0;
+}
+
+/* ===== Buttons ===== */
+.btn{
+  width:100%;
+  border:none;
+  border-radius:10px;
+  padding:15px;
+  font-size:16px;
+  font-weight:700;
+  font-family:inherit;
+  cursor:pointer;
+  transition:transform .12s ease,box-shadow .2s ease,background .2s ease;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,#9b1a40 0%,var(--maroon) 45%,#7a1230 100%);
+  color:#fff;
+  box-shadow:0 6px 18px rgba(138,21,56,.24);
+}
+
+.btn-primary:hover:not(:disabled){box-shadow:0 9px 24px rgba(138,21,56,.32);transform:translateY(-1px);}
+.btn-primary:active:not(:disabled){transform:translateY(0);}
+.btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;}
+
+/* ===== Forms ===== */
+.form-group{margin-bottom:16px;text-align:right;}
+
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:#4a4a4a;
+  margin-bottom:7px;
+}
+
+input,select{
+  width:100%;
+  padding:14px 15px;
+  border:1px solid var(--line-strong);
+  border-radius:10px;
+  font-size:15px;
+  font-family:inherit;
+  background:#fff;
+  color:var(--ink);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+
+input::placeholder,select::placeholder{color:#a8a8a8;}
+
+input:focus,select:focus{
+  border-color:var(--maroon);
+  box-shadow:0 0 0 3px rgba(138,21,56,.09);
+  outline:none;
+}
+
+input.invalid,select.invalid{border-color:var(--error);box-shadow:0 0 0 3px rgba(211,47,47,.08);}
+
+select{appearance:none;background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%23888' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:18px;padding-left:42px;}
+
+.error-message{
+  display:none;
+  color:var(--error);
+  font-size:12.5px;
+  margin-top:6px;
+}
+
+/* ===== Spinner ===== */
+.spinner{
+  width:44px;height:44px;
+  border:3.5px solid #f0eef0;
+  border-top-color:var(--maroon);
+  border-radius:50%;
+  animation:spin .85s linear infinite;
+  margin:0 auto 16px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* ===== Bank grid ===== */
+.bank-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(148px,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+
+.bank-card{
+  background:#fff;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:16px 10px 12px;
+  text-align:center;
+  cursor:pointer;
+  transition:border-color .18s ease,box-shadow .2s ease,transform .18s ease;
+}
+
+.bank-card:hover{
+  border-color:#e5c3cf;
+  box-shadow:0 6px 18px rgba(138,21,56,.09);
+  transform:translateY(-2px);
+}
+
+.bank-card.selected{
+  border-color:var(--maroon);
+  box-shadow:0 0 0 3px rgba(138,21,56,.1);
+}
+
+.bank-card p{
+  font-size:12px;
+  color:var(--ink-soft);
+  margin-top:10px;
+  line-height:1.35;
+  min-height:32px;
+}
+
+.bank-logo{
+  width:78px;height:62px;
+  margin:0 auto;
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:14px;
-  margin:10px auto 4px;
-  padding:10px 16px;
+  border-radius:10px;
   background:#fff;
-  border:1px solid #ead7dc;
-  border-radius:12px;
-  max-width:340px;
-  box-shadow:0 4px 12px rgba(138,21,56,0.08);
+  overflow:hidden;
+  padding:4px;
 }
-.sadad-provider-logo{
-  height:38px;
-  width:auto;
-  max-width:120px;
-  object-fit:contain;
-}
-.sadad-official-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1;}
-.sadad-official-text .sadad-ar{font-size:32px;font-weight:900;color:#8A1538;font-family:'Cairo',sans-serif;}
-.sadad-official-text .sadad-en{font-size:13px;font-weight:700;color:#6d102c;letter-spacing:3px;}
 
+.bank-logo img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;height:auto;
+  object-fit:contain;
+  display:block;
+}
+
+.bank-logo .logo-fallback{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;height:100%;
+  text-align:center;
+  line-height:1.15;
+  font-size:14px;
+  font-weight:800;
+  color:var(--maroon);
+}
+
+.login-box{max-width:400px;margin:0 auto;}
+
+/* ===== OTP ===== */
+.otp-input{
+  text-align:center;
+  font-size:26px;
+  font-family:'Inter',monospace;
+  letter-spacing:10px;
+  padding-left:10px;
+}
+
+.success-box{
+  background:#f4faf6;
+  border:1px solid #d6ecdf;
+  color:#1f6a45;
+  padding:13px 16px;
+  border-radius:10px;
+  margin:16px 0;
+  font-size:13.5px;
+}
+
+.rejection-box{
+  background:#fdecea;
+  border:1px solid #f5c6c2;
+  color:#b71c1c;
+  padding:18px;
+  border-radius:10px;
+  font-weight:700;
+  text-align:center;
+}
+
+.attempts-left{
+  margin:10px 0 16px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+.back-link{
+  color:var(--maroon);
+  cursor:pointer;
+  font-weight:600;
+  font-size:13.5px;
+}
+
+.back-link:hover{text-decoration:underline;}
+
+/* ===== Payment method (screenshot design) ===== */
+.pay-card{
+  font-family:'Inter',-apple-system,'Segoe UI',sans-serif;
+  direction:ltr;
+  text-align:left;
+  padding:26px 22px 22px;
+  box-shadow:var(--shadow-lg);
+}
+
+.pay-title{
+  font-size:19px;
+  font-weight:700;
+  color:#141414;
+  letter-spacing:-.3px;
+  margin-bottom:18px;
+}
+
+.pm-tabs{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 3px 14px rgba(20,20,20,.08);
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.pm-tab{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:18px 6px 16px;
+  background:#fff;
+  border:none;
+  cursor:pointer;
+  color:var(--maroon);
+  font-family:inherit;
+  font-size:12.5px;
+  font-weight:600;
+  transition:background .2s ease,color .2s ease;
+  border-radius:0;
+}
+
+.pm-tab svg{width:26px;height:26px;}
+
+.pm-tab:hover:not(.active){background:#fdf7f9;}
+
+.pm-tab.active{
+  background:linear-gradient(150deg,#9c1a42 0%,var(--maroon) 55%,#7a1230 100%);
+  color:#fff;
+  border-radius:8px;
+}
+
+.or-divider{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:#7c7c7c;
+  font-size:13px;
+  margin:4px 0 20px;
+}
+
+.or-divider::before,.or-divider::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+
+.pay-field{
+  position:relative;
+  margin-bottom:14px;
+}
+
+.pay-field input{
+  width:100%;
+  padding:20px 16px;
+  font-size:15px;
+  font-family:inherit;
+  color:#1a1a1a;
+  background:#fff;
+  border:1px solid #e6e6e6;
+  border-radius:6px;
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+
+.pay-field input::placeholder{color:#9b9b9b;font-size:15px;}
+
+.pay-field input:focus{
+  border-color:var(--maroon);
+  box-shadow:0 0 0 3px rgba(138,21,56,.07);
+  outline:none;
+}
+
+.pay-field input.invalid{border-color:var(--error);}
+
+.card-number-field input{padding-right:118px;}
+
+.card-brands{
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  display:flex;
+  align-items:center;
+  gap:7px;
+  pointer-events:none;
+}
+
+.card-brands svg{height:20px;width:auto;display:block;}
+
+.cvv-field input{padding-right:48px;}
+
+.cvv-icon{
+  position:absolute;
+  right:13px;
+  top:50%;
+  transform:translateY(-50%);
+  width:28px;
+  height:22px;
+  pointer-events:none;
+}
+
+.pay-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.pay-error{margin:2px 0 12px;}
+
+.pay-btn{
+  width:100%;
+  margin-top:8px;
+  padding:21px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(100deg,#8f1739 0%,var(--maroon) 40%,#7b1231 100%);
+  color:#fff;
+  font-family:inherit;
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.2px;
+  cursor:pointer;
+  box-shadow:0 8px 22px rgba(138,21,56,.26);
+  transition:box-shadow .2s ease,transform .12s ease;
+}
+
+.pay-btn small{font-size:13px;font-weight:800;letter-spacing:.4px;}
+
+.pay-btn:hover:not(:disabled){box-shadow:0 11px 28px rgba(138,21,56,.34);transform:translateY(-1px);}
+.pay-btn:active:not(:disabled){transform:translateY(0);}
+.pay-btn:disabled{opacity:.55;cursor:not-allowed;box-shadow:none;}
+
+.ssl-note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  margin-top:18px;
+  font-size:12px;
+  color:#4a4a4a;
+  text-align:center;
+  line-height:1.45;
+}
+
+.ssl-note svg{width:17px;height:17px;flex-shrink:0;}
+.ssl-note strong{color:var(--maroon);font-weight:700;}
+
+/* ===== Trust badges ===== */
+.trust-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:10px;
+  margin:6px 0 18px;
+}
+
+.trust-card{
+  background:#fff;
+  border-radius:9px;
+  padding:10px 6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 10px rgba(20,20,20,.07);
+  min-height:54px;
+}
+
+.trust-card svg{width:100%;height:auto;max-height:32px;}
+
+/* ===== Partners ===== */
+.section-label{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  text-align:center;
+  margin-bottom:14px;
+  letter-spacing:.3px;
+}
+
+.partners-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;}
 .partners-row-logos{align-items:stretch;}
+
 .partner-logo-card{
   display:flex;
   flex-direction:column;
   align-items:center;
   justify-content:flex-start;
-  gap:6px;
+  gap:7px;
   background:#fff;
-  border:1px solid #e6e1e2;
+  border:1px solid var(--line);
   border-radius:10px;
   padding:10px 8px;
   min-width:96px;
   flex:1 1 96px;
-  max-width:140px;
-  box-shadow:0 2px 6px rgba(0,0,0,0.04);
+  max-width:132px;
 }
-.partner-logo-card span{font-size:11px;color:#555;font-weight:700;text-align:center;}
+
+.partner-logo-card span{font-size:10.5px;color:var(--muted);font-weight:600;text-align:center;}
+
+.partner-svg{width:100%;height:auto;max-height:44px;display:block;}
+
 .partner-logo-img{height:34px;width:auto;max-width:100%;object-fit:contain;display:block;}
-.partner-logo-icon{
-  height:40px;
-  min-width:64px;
-  display:flex;
+
+.logo-fallback-pill{
+  display:none;
   align-items:center;
   justify-content:center;
-  border-radius:8px;
-  font-weight:900;
-  font-size:16px;
-  letter-spacing:1px;
+  font-weight:800;
+  color:#1a1f71;
+  font-size:15px;
+  height:34px;
 }
-.naps-icon{background:#0a2f5a;color:#fff;padding:0 12px;}
-.qpay-icon{background:#6d1f3c;color:#fff;padding:0 12px;}
-.himyan-icon{background:transparent;padding:0;}
-.himyan-icon svg{display:block;height:40px;width:auto;}
 
 .sadad-service-banner{
   margin-top:16px;
   display:flex;
   align-items:center;
-  gap:14px;
-  background:linear-gradient(135deg,#8A1538 0%,#5c0f25 100%);
+  gap:13px;
+  background:linear-gradient(135deg,#9b1a40 0%,var(--maroon) 50%,#6d102c 100%);
   color:#fff;
   border-radius:12px;
   padding:14px 16px;
-  box-shadow:0 6px 16px rgba(138,21,56,0.25);
+  box-shadow:0 8px 22px rgba(138,21,56,.22);
 }
-.sadad-banner-flag{width:52px;height:auto;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,0.2);flex-shrink:0;}
-.sadad-banner-qnb{height:34px;width:auto;max-width:110px;object-fit:contain;background:#fff;border-radius:6px;padding:4px 8px;flex-shrink:0;}
-.sadad-banner-text{flex:1;}
-.sadad-banner-title{font-size:22px;font-weight:900;font-family:'Cairo',sans-serif;}
-.sadad-banner-en{font-size:13px;font-weight:700;opacity:.9;margin-right:6px;letter-spacing:1px;}
-.sadad-banner-sub{font-size:12px;opacity:.92;margin-top:4px;}
 
-/* bank card logo improvements */
-.bank-logo{
-  background:#fff !important;
-  border:1px solid #e8e0e2;
-  padding:8px;
-  overflow:hidden;
+.sadad-banner-mark{width:34px;height:34px;flex-shrink:0;}
+.sadad-banner-text{flex:1;text-align:right;}
+.sadad-banner-title{font-size:18px;font-weight:900;font-family:'Cairo',sans-serif;}
+.sadad-banner-en{font-size:10.5px;font-weight:700;opacity:.85;letter-spacing:1px;margin-right:5px;}
+.sadad-banner-sub{font-size:11.5px;opacity:.9;margin-top:2px;}
+
+/* ===== Footer ===== */
+.site-footer{
+  direction:ltr;
+  font-family:'Inter',sans-serif;
+  text-align:center;
+  padding:16px 0 4px;
 }
-.bank-logo img{
-  max-width:100%;
-  max-height:52px;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  display:block;
-}
-.bank-logo .logo-fallback{
-  font-size:16px;
-  font-weight:900;
-  color:#8A1538;
+
+.footer-row{
   display:flex;
   align-items:center;
   justify-content:center;
-  width:100%;
-  height:100%;
-  text-align:center;
+  gap:10px;
+  flex-wrap:wrap;
+  font-size:11.5px;
+  color:#6e6e6e;
 }
-.bank-card p{font-size:12px;line-height:1.35;min-height:32px;}
 
-@media (max-width: 600px){
-  .sadad-service-banner{flex-wrap:wrap;justify-content:center;text-align:center;}
-  .sadad-banner-text{text-align:center;width:100%;}
-  .sadad-official-badge{max-width:100%;}
+.footer-item{color:#6e6e6e;text-decoration:none;transition:color .18s ease;}
+a.footer-item:hover{color:var(--maroon);}
+.footer-sep{color:#cfcfcf;}
+
+.footer-brand{
+  margin-top:8px;
+  font-size:11.5px;
+  color:#6e6e6e;
 }
-.sadad-official-image-wrap{width:100%;max-width:420px;margin:0 auto 6px auto;}
-.sadad-official-image-wrap svg{display:block;width:100%;height:auto;border-radius:16px;box-shadow:0 8px 20px rgba(138,21,56,0.25);}
-.logo-fallback-pill{display:none;align-items:center;justify-content:center;font-weight:900;color:#1a1f71;font-size:18px;}
-.card-icons-logos{align-items:center;gap:10px;}
-.pay-logo{height:28px;width:auto;object-fit:contain;background:#fff;border-radius:4px;padding:2px 4px;}
-.secured-logos{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;}
-.secured-logo-img{height:28px;width:auto;background:#fff;border-radius:4px;padding:3px 6px;object-fit:contain;}
-.secured-naps{background:#0a2f5a;color:#fff;font-weight:800;font-size:12px;padding:6px 10px;border-radius:6px;letter-spacing:1px;}
+
+.footer-brand span{color:var(--maroon);font-weight:800;}
+
+/* ===== Responsive ===== */
+@media (max-width:640px){
+  .shell{padding:0 12px 32px;}
+  .sadad-topbar{padding:16px 2px 14px;gap:8px;}
+  .brand-mark{width:32px;height:32px;}
+  .brand-ar{font-size:18px;}
+  .brand-en{font-size:8.5px;letter-spacing:2px;}
+  .amount-value{font-size:21px;}
+  .amount-cur{font-size:11px;}
+  .amount-date{font-size:11px;}
+  .details-toggle{font-size:12.5px;}
+  .details-toggle svg{width:16px;height:16px;}
+
+  .card{padding:22px 16px;border-radius:14px;}
+  .hero-card h1{font-size:23px;}
+  .hero-sub{font-size:13px;}
+
+  .bank-cards{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .bank-logo{width:100%;height:58px;}
+
+  .pay-card{padding:22px 16px 18px;}
+  .pay-title{font-size:17px;}
+  .pm-tab{padding:15px 4px 13px;font-size:11.5px;gap:6px;}
+  .pm-tab svg{width:22px;height:22px;}
+  .pay-field input{padding:17px 14px;font-size:14.5px;}
+  .card-number-field input{padding-right:104px;}
+  .pay-btn{padding:19px;font-size:19px;}
+
+  .trust-row{grid-template-columns:repeat(2,1fr);gap:8px;}
+  .trust-card{min-height:48px;padding:8px 6px;}
+
+  .footer-row{font-size:10.5px;gap:7px;}
+}
+
+@media (max-width:380px){
+  .pm-tab span{font-size:10.5px;}
+  .amount-value{font-size:19px;}
+}
