@@ -66,6 +66,14 @@ function showPage(num) {
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
     const target = document.getElementById(`page${num}`);
     if (target) target.classList.add('active');
+    const tb = document.getElementById('sadadTopbar');
+    if (tb) tb.classList.toggle('compact', num === 0 || num === 1);
+    if (num === 0 || num === 1) {
+        const dp = document.getElementById('detailsPanel');
+        const dt = document.getElementById('detailsToggle');
+        if (dp) dp.classList.remove('open');
+        if (dt) dt.classList.remove('open');
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function showWaiting(wId, targetPage, delay = 2000) {
@@ -215,6 +223,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const dateEl = document.getElementById('topDate');
     if (dateEl) dateEl.textContent = todayLabel();
     updateTopAmount(0);
+
+    /* الصفحة الأولى: شعار فقط */
+    const topbarEl = document.getElementById('sadadTopbar');
+    if (topbarEl) topbarEl.classList.add('compact');
 
     /* Details toggle */
     const dt = document.getElementById('detailsToggle');

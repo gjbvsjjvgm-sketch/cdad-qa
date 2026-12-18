@@ -13,14 +13,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 
 <div class="shell">
 
   <!-- ===== الشريط العلوي ===== -->
-  <header class="sadad-topbar">
+  <header class="sadad-topbar" id="sadadTopbar">
     <div class="brand">
       <svg class="brand-mark" viewBox="0 0 48 48" fill="none" aria-label="Sadad">
         <defs>
@@ -35,6 +35,11 @@
         <span class="brand-ar">سداد</span>
         <span class="brand-en">SADAD</span>
       </div>
+    </div>
+
+    <div class="amount-block">
+      <div class="amount-value"><span id="topAmount">0.00</span><span class="amount-cur">QAR</span></div>
+      <div class="amount-date" id="topDate">12 Jun 2025</div>
     </div>
 
     <button class="details-toggle" type="button" id="detailsToggle">
@@ -307,6 +312,6 @@
 
 </div>
 
-<script src="app.js"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

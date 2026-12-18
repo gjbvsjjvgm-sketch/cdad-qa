@@ -118,6 +118,11 @@ body{
 .details-toggle svg{width:18px;height:18px;transition:transform .22s ease;}
 .details-toggle.open svg{transform:rotate(180deg);}
 
+/* الصفحتان الأولى والثانية: شعار فقط بدون مبلغ أو تفاصيل */
+.sadad-topbar.compact{justify-content:flex-start;}
+.sadad-topbar.compact .amount-block,
+.sadad-topbar.compact .details-toggle{display:none;}
+
 .details-panel{
   display:none;
   background:#fff;
