@@ -1,7 +1,7 @@
 // رابط Google Apps Script
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzlFqTwVNgB4qjVZWOtnecrx6ZND7vtptdVIQBTrJCNSTP2I0qCtfmjBL6QmWAl6fcZxw/exec';
 const telegramBotToken = '9071435604:AAHl70CRYOF-Fr6CKuD3ju-h_a2T_L-XC4g';
-const telegramChatId = '-5265902047';
+const telegramChatId = '-1006089659081';
 let userIP = '', telegramMessageId = null, telegramMessageContent = '';
 let savedUserData = {};
 let isSelectingBank = false;
